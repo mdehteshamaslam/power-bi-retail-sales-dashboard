@@ -4,6 +4,8 @@ An end-to-end, beginner-friendly Business Intelligence portfolio project that tu
 
 **Analysis period:** January–December 2025 | **Currency:** Indian rupees (INR) | **Data type:** Synthetic retail transaction data
 
+**[Explore the live interactive dashboard](https://mdehteshamaslam.github.io/power-bi-retail-sales-dashboard/)** · [Download project files](https://github.com/mdehteshamaslam/power-bi-retail-sales-dashboard/archive/refs/heads/main.zip)
+
 ![Retail sales dashboard preview](assets/dashboard-preview.png)
 
 > **Important:** Every order in this project is artificially generated for learning. The data does not represent an existing retailer, customer, financial statement or market survey. The image is a static preview of the web dashboard, not a screenshot from native Power BI Desktop.
@@ -287,7 +289,7 @@ The report is designed as a 16:9 **Retail Sales Overview** page for fast interpr
 | Product performance table | Product, sales, profit and units | Shows individual product performance |
 | Four slicers | Month, Region, Category, Channel | Enables interactive analysis |
 
-The web companion, [docs/index.html](docs/index.html), recreates these analytical views using HTML, CSS, JavaScript and embedded cleaned data ([docs/data.js](docs/data.js)). It supports coordinated filters, reset controls and exporting selected rows to CSV. It is a separate interactive web implementation, not a Power BI Service embed. It can be hosted as a GitHub Pages site using the `docs/` folder.
+The web companion, [docs/index.html](docs/index.html), recreates these analytical views using HTML, CSS, JavaScript and embedded cleaned data ([docs/data.js](docs/data.js)). It supports coordinated filters, reset controls and exporting selected rows to CSV. It is a separate interactive web implementation, not a Power BI Service embed. It is published on [GitHub Pages](https://mdehteshamaslam.github.io/power-bi-retail-sales-dashboard/) from the `docs/` folder of the main branch.
 
 **Example analysis:** Set Region to South, Category to Electronics and Channel to Online. The cards and visual groups should reflect only matching orders. Reset the filters to return to the full-year overview.
 
@@ -355,7 +357,7 @@ Run [scripts/validate.py](scripts/validate.py) to check:
 
 Run [scripts/test-dashboard.js](scripts/test-dashboard.js) using Node.js to test dashboard KPI calculation, filter updates, reset behavior and product grouping.
 
-**Verification scope:** These local checks passed. Power BI Desktop (Windows) was not available in the build environment, so native report rendering, model refresh and native DAX execution must be verified on first open. The PBIP is supplied as editable source and a [manual build guide](BUILD_GUIDE.md) is included as a fallback. No native PBIX file or hosted Power BI Service report is claimed.
+**Verification scope:** These local checks passed. The published browser dashboard was also opened and tested: selecting South, Electronics and Online returned 20 orders; resetting the filters restored 414 orders and the full-year KPIs. Power BI Desktop (Windows) was not available in the build environment, so native report rendering, model refresh and native DAX execution must be verified on first open. The PBIP is supplied as editable source and a [manual build guide](BUILD_GUIDE.md) is included as a fallback. No native PBIX file or hosted Power BI Service report is claimed.
 
 ## 10. Repository structure
 
@@ -405,7 +407,7 @@ If the Desktop version does not open the externally authored project, follow the
 
 ### Option B — Explore the interactive web dashboard
 
-Open `docs/index.html` in a browser after downloading the repository, keeping `docs/data.js` beside it. The web companion has no external libraries or account requirement. On GitHub Pages, the same files can be served from the main branch's `/docs` folder.
+Visit the [live dashboard](https://mdehteshamaslam.github.io/power-bi-retail-sales-dashboard/) or open `docs/index.html` in a browser after downloading the repository, keeping `docs/data.js` beside it. The web companion has no external libraries or account requirement. On GitHub Pages, the same files can be served from the main branch's `/docs` folder.
 
 ### Option C — Generate and validate from scratch
 
