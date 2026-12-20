@@ -1,0 +1,38 @@
+{
+  "kpis": {
+    "raw_rows": 424,
+    "invalid_rows_removed": 4,
+    "duplicate_rows_removed": 6,
+    "clean_rows": 414,
+    "unique_orders": 414,
+    "unknown_region_rows": 2,
+    "total_sales_inr": 2125333.05,
+    "total_profit_inr": 758073.05,
+    "profit_margin": 0.35668436,
+    "units": 1276,
+    "average_order_value_inr": 5133.65
+  },
+  "sales_by_category": {
+    "Electronics": 1139919.8,
+    "Fashion": 547461.95,
+    "Home": 260265.15,
+    "Accessories": 177686.15
+  },
+  "sales_by_region": {
+    "South": 671930.15,
+    "North": 664196.05,
+    "West": 459851.9,
+    "East": 317280.7,
+    "Unknown": 12074.25
+  },
+  "sales_by_product": {
+    "Smart Watch": 629374.1,
+    "Headphones": 510545.7,
+    "Sneakers": 354222.8,
+    "Desk Lamp": 203358.45,
+    "Backpack": 193239.15,
+    "Water Bottle": 99817.2,
+    "Phone Case": 77868.95,
+    "Storage Set": 56906.7
+  }
+}

@@ -1,0 +1,17 @@
+// Create measures one at a time in Power BI Desktop.
+
+Total Sales = SUM(Sales[SalesAmount])
+
+Total Profit = SUM(Sales[ProfitAmount])
+
+Total Orders = DISTINCTCOUNT(Sales[OrderID])
+
+Profit Margin = DIVIDE([Total Profit], [Total Sales], 0)
+
+Units Sold = SUM(Sales[Quantity])
+
+Average Order Value = DIVIDE([Total Sales], [Total Orders], 0)
+
+Previous Month Sales = CALCULATE([Total Sales], DATEADD('Calendar'[Date], -1, MONTH))
+
+MoM Sales Growth = DIVIDE([Total Sales] - [Previous Month Sales], [Previous Month Sales])

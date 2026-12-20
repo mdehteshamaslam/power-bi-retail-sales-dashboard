@@ -1,0 +1,13 @@
+{
+  "raw_rows": 424,
+  "invalid_rows_removed": 4,
+  "duplicate_rows_removed": 6,
+  "clean_rows": 414,
+  "unique_orders": 414,
+  "unknown_region_rows": 2,
+  "total_sales_inr": 2125333.05,
+  "total_profit_inr": 758073.05,
+  "profit_margin": 0.35668436,
+  "units": 1276,
+  "average_order_value_inr": 5133.65
+}

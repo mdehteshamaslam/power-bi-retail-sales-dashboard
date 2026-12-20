@@ -1,0 +1,14 @@
+{
+  "name": "Retail Insight",
+  "dataColors": [
+    "#007F79",
+    "#4D83B8",
+    "#E0A34D",
+    "#7A6EB0",
+    "#7BBEAC",
+    "#D16C5B"
+  ],
+  "background": "#F2F6F7",
+  "foreground": "#17353B",
+  "tableAccent": "#007F79"
+}
