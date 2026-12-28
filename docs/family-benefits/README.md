@@ -3,7 +3,7 @@
 
 A small employer with 100 enrolled families would spend **$142,350 per year** to close half the average contribution gap between small and large firms. Each enrolled family would pay about **$119 less per month**. This example assumes fixed enrollment and premiums.
 
-[Open the interactive cost model](https://mdehteshamaslam.github.io/power-bi-retail-sales-dashboard/family-benefits/) · [View or download the standalone HTML](index.html)
+[Interactive cost model](index.html) · Select **Download raw file** on GitHub, then open the saved HTML in a browser to change enrollment, contribution levels and peer groups or export the data.
 
 ## Which employers should a benefits consultant compare?
 
