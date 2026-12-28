@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who pays for family coverage? | Mohd Ehtesham</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#102e3b;font:17px/1.53 Arial,sans-serif}main,header{max-width:980px;margin:auto;padding:26px 5%}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #a2b6b6;font-size:14px}h1,h2{font:normal clamp(34px,5vw,54px)/1.06 Georgia;margin:16px 0;letter-spacing:-1px}h2{font-size:30px}p{max-width:75ch}small,footer{font-size:14px;color:#425860}strong,a,output{color:#006c64}button,select{font:inherit;padding:7px 12px;background:white;border:1px solid #89a3a6;border-radius:4px;color:inherit}button{cursor:pointer}section{margin:30px 0;padding:20px 0;border-top:1px solid #9fb6b7}.row{display:grid;grid-template-columns:132px 1fr 72px;align-items:center;margin:15px 0;font-size:15px}.bar{height:11px;background:#aec6cf;margin:3px 0}.now{background:#007669}.nums{text-align:right;line-height:1.2;font-variant-numeric:tabular-nums}aside{background:#e5efeb;padding:16px 22px}label{display:block;margin:15px 0}input{width:100%;accent-color:#007669}output{font-weight:bold}footer{border-top:1px solid #9fb6b7;padding:20px 0} @media(max-width:520px){.row{grid-template-columns:94px 1fr 59px;font-size:13px}header{font-size:12px}}@media print{button,input,select{display:none}body{background:white;font-size:14px}*{print-color-adjust:exact}section{break-inside:avoid}#model{break-before:page}}
+</style>
+<header><b>Mohd Ehtesham &nbsp; / &nbsp; Healthcare research</b><button onclick="window.print()">Print brief</button></header>
+<main><small>US EMPLOYER BENEFITS &nbsp; / &nbsp; 2025–2026</small>
+<h1>Workers at smaller firms pay $2,847 more for family coverage</h1>
+<p>In 2026, covered workers at firms with 10–199 employees contributed $9,687 a year on average, compared with $6,840 at firms with 200 or more employees. For a small employer reviewing benefits, start by comparing family contributions with peers of the same size.</p>
+<section><h2>Does the gap shrink as firms grow?</h2>
+<p>Average annual worker contribution to family premiums, in US dollars</p>
+<span style="color:#516e7e">■ 2025</span> &nbsp; <strong>■ 2026</strong> &nbsp; <button id="csv">Download data</button>
+<div id="chart"></div>
+<small>Firm size by employee count. All bars start at zero. KFF flagged a statistically significant annual change for the 5,000+ group and the all-firms estimate only (p &lt; 0.05).</small>
+<p>In 2025, contributions fell with each step up in firm size. In 2026, workers at the largest firms paid $696 more than the group immediately below them. The national average hides this reversal. The figures alone cannot establish why it occurred.</p></section>
+<section id="model"><small>ILLUSTRATIVE EMPLOYER SCENARIO</small><h2>What would it cost to narrow the gap?</h2>
+<p>Assume a small employer starts at the 2026 small-firm average. Choose a comparison group and the fraction of the gap the employer would cover.</p>
+<label>Benchmark &nbsp; <select id="peer"><option value="6840">200+ employees</option><option value="7471">All firms</option><option value="7407">200–999 employees</option><option value="6168">1,000–4,999 employees</option><option value="6864">5,000+ employees</option></select></label>
+<label>Enrolled families &nbsp; <output id="people"></output><input id="count" type="range" min="1" max="199" value="100"></label>
+<label>Gap covered &nbsp; <output id="pct"></output><input id="share" type="range" min="0" max="100" step="5" value="50"></label>
+<aside aria-live="polite" id="answer"></aside>
+<p><b>Decision.</b> Compare the budget with actual payroll deductions and enrollment before changing contributions. Check plan generosity, geography and wage mix. A lower premium deduction could still leave families with high deductibles.</p>
+<small>Annual cost = ($9,687 − benchmark) × share covered × enrolled families. Total premiums and enrollment stay fixed. This transfers cost to the employer. It does not reduce the insurer’s premium. Values round only for display.</small></section>
+<footer>Independent portfolio case. No client data. Source: <a href="https://files.kff.org/attachment/Employer-Health-Benefits-Survey-2026-Annual-Survey-Summary-of-Findings.pdf">KFF 2026 Employer Health Benefits Survey, Figure C and accompanying text</a>. The 200+ benchmark is KFF’s published aggregate. The chart uses published estimates for each size band. US benchmarks are not UK estimates.</footer></main>
+<script>
+const rows=[['10–199',8889,9687],['200–999',7288,7407],['1,000–4,999',6539,6168],['5,000+',5765,6864],['All firms',6850,7471]],el=id=>document.getElementById(id),usd=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2,minimumFractionDigits:Number.isInteger(v)?0:2});
+for(const [name,a,b] of rows)el('chart').innerHTML+='<div class="row"><b>'+name+'</b><div><div class="bar" style="width:'+a/100+'%"></div><div class="bar now" style="width:'+b/100+'%"></div></div><div class="nums">'+usd(a)+'<br><strong>'+usd(b)+'</strong></div></div>';
+function update(){let n=+el('count').value,s=+el('share').value,d=(9687-el('peer').value)*s/100;el('people').value=n;el('pct').value=s+'%';el('answer').innerHTML='Additional annual employer cost <strong>'+usd(n*d)+'</strong><br>Monthly reduction per family <strong>'+usd(d/12)+'</strong><br>New annual worker contribution <strong>'+usd(9687-d)+'</strong>'}
+document.oninput=update;update();el('csv').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffFirm size,2025 USD,2026 USD\n'+[...rows,['200+ aggregate','',6840]].map(([k,x,y])=>'"'+k+'",'+x+','+y).join('\n')],{type:'text/csv'}));a.download='family-contributions.csv';a.click()};
+</script></html>
